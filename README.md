@@ -8,7 +8,7 @@ The dashboard supports one active session and up to four simulator workers. Ever
 
 You'll need Python 3.12, Node.js 26 with npm, Git, and the extracted desktop build of [PolyTrack 0.6.3 from Kodub](https://kodub.itch.io/polytrack). Choose the game build for your OS and CPU. The setup checks the local game files before using them.
 
-The initial qualification targets are macOS 14+ on Apple silicon, Windows 11 x64, and Ubuntu 24.04 x64. Windows and Linux are pending end-to-end qualification. See [release checks](RELEASE.md) for the tested configurations.
+The initial targets are macOS on Apple silicon, Windows 11 x64, and Ubuntu 24.04 x64. See [release checks](RELEASE.md) for the exact configurations tested.
 
 From the root of this repository:
 
@@ -29,6 +29,7 @@ npm.cmd run dashboard
 **Ubuntu**
 
 ```sh
+sudo apt-get install libatomic1
 npm ci --ignore-scripts
 node node_modules/playwright/cli.js install-deps chromium
 python3.12 scripts/setup.py --game "$HOME/Games/PolyTrack"
