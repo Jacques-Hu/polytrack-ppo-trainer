@@ -1,0 +1,20 @@
+{
+  "name": "polytrack-ppo-trainer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "dashboard": "node controller/server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "acceptance": "node scripts/acceptance.mjs",
+    "recovery": "node scripts/recovery.mjs"
+  },
+  "dependencies": {
+    "classic-level": "3.0.0",
+    "playwright": "1.64.1"
+  }
+}

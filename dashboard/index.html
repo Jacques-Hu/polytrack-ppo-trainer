@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PolyTrack PPO Trainer</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="frame header-grid">
+      <h1>PolyTrack PPO Trainer</h1>
+      <nav aria-label="Dashboard"><a href="#runs">Run history</a><a href="#replays">Replays</a></nav>
+    </div>
+  </header>
+  <main class="frame">
+    <div id="message" class="notice" role="alert" hidden></div>
+    <p id="setup" class="notice" hidden>Finish the setup in the README, then refresh this page.</p>
+    <div class="training-grid">
+      <section aria-labelledby="train-heading">
+        <h2 id="train-heading">New training</h2>
+        <form id="train-form">
+          <label for="track">Track</label>
+          <select id="track" required disabled></select>
+          <div class="input-row">
+            <div><label for="duration">Minutes</label><input id="duration" type="number" min="1" max="1440" value="10" required></div>
+            <div><label for="workers">Workers</label><input id="workers" type="number" min="1" max="4" value="1" required></div>
+          </div>
+          <button type="submit" id="start" class="primary" disabled>Start PPO</button>
+          <p id="start-hint" class="muted" hidden>Only one training session can run at a time.</p>
+        </form>
+      </section>
+      <section aria-labelledby="active-heading">
+        <h2 id="active-heading">Current session</h2>
+        <div id="active-run" aria-label="Current session details"><p class="muted">Loading dashboard…</p></div>
+      </section>
+    </div>
+    <section class="workspace-section" id="runs" aria-labelledby="runs-heading">
+      <h2 id="runs-heading">Run history</h2>
+      <div id="history"><p class="muted">Your saved sessions will appear here.</p></div>
+    </section>
+    <section class="workspace-section" id="replays" aria-labelledby="replays-heading">
+      <h2 id="replays-heading">Replays</h2>
+      <div id="library"><p class="muted">PPO recordings and replays you import will appear here.</p></div>
+      <details id="imports">
+        <summary>Import a replay</summary>
+        <div class="import-options">
+          <form id="trainer-form">
+            <label for="trainer-file">Trainer recording (.json)</label>
+            <input id="trainer-file" type="file" accept=".json,application/json" required>
+            <button type="submit" disabled>Import recording</button>
+          </form>
+          <form id="scan-form">
+            <label for="game-folder">PolyTrack save folder</label>
+            <input id="game-folder" type="text" aria-describedby="game-help" required autocomplete="off">
+            <p id="game-help" class="muted">Close PolyTrack and copy its <code>Local Storage/leveldb</code> folder. Enter the full path to the copy.</p>
+            <button type="submit" disabled>Read save folder</button>
+          </form>
+          <form id="game-form" hidden>
+            <label for="game-record">Game recording</label>
+            <select id="game-record" required></select>
+            <button type="submit" disabled>Import game recording</button>
+          </form>
+        </div>
+        <p id="import-status" role="status"></p>
+      </details>
+    </section>
+  </main>
+  <footer class="frame">Unofficial local tool for <a href="https://www.kodub.com/">Kodub’s PolyTrack</a>. <a href="https://www.crazygames.com/game/polytrack">Play the official game</a>.</footer>
+</body>
+</html>
